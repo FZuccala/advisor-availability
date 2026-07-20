@@ -4,8 +4,10 @@ A listings page showing a collection of advisors, each with a **Call** and a
 **Chat** action. Every action has two states — `Now` (active, clickable) and
 `Later` (grayed out, disabled) — driven by the advisor's live availability.
 
-Built with **React + Vite + TypeScript**, no UI framework (plain CSS) so the
-result matches the mock precisely and stays dependency-light.
+Built with **React + Vite + TypeScript** and **SCSS**, no UI framework, so the
+result matches the mock precisely and stays dependency-light. All design tokens
+live in a single theme map (`src/styles/_theme.scss`) that is emitted as CSS
+custom properties, so colors and spacing come from one place.
 
 ## Features
 
@@ -61,6 +63,10 @@ src/
     AdvisorCard.tsx         one advisor row
     AvailabilityButton.tsx  Call/Chat button with its two states
     AdvisorCardSkeleton.tsx loading placeholder
+  styles/
+    _theme.scss             theme map (tokens) + CSS custom-property emitter
+    global.scss             reset + base styles
+  App.scss                  page + component styles (nested, uses the theme)
   App.tsx                   page shell, states, toast
   types.ts                  Advisor / AdvisorAvailability contracts
 ```

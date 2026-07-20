@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./App.css";
+import "./App.scss";
 import type { Advisor } from "./types";
 import { useAdvisors } from "./hooks/useAdvisors";
 import { AdvisorCard } from "./components/AdvisorCard";

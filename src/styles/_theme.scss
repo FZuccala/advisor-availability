@@ -1,0 +1,43 @@
+@use "sass:map";
+
+// ---------------------------------------------------------------------------
+// Theme — single source of truth. Faithful to the challenge mock: teal on white.
+// Every color token below is emitted as a CSS custom property by `theme-vars`,
+// so styles reference them at runtime via var(--token).
+// ---------------------------------------------------------------------------
+$theme: (
+  "teal-500": #17b3b0,
+  "teal-600": #0f9d9a,
+  "teal-700": #0b8582,
+  "teal-name": #2ba7a3,
+  "teal-tint": #e9f7f6,
+  "ink": #2b3440,
+  "muted": #8a97a1,
+  "price": #3a444e,
+  "disabled-bg": #d9dee2,
+  "disabled-text": #9aa6ae,
+  "bg": #ffffff,
+  "line": #eef1f3,
+  "online": #2ecc71,
+);
+
+// Non-color tokens, used directly as Sass variables at build time.
+$radius: 8px;
+$shadow-btn: 0 1px 2px rgba(15, 157, 154, 0.25);
+$page-max: 900px;
+$avatar: 92px;
+$avatar-sm: 68px;
+
+// Accessor for the theme map: color("teal-500").
+@function color($name) {
+  @return map.get($theme, $name);
+}
+
+// Emit every theme token as a CSS custom property on :root.
+@mixin theme-vars {
+  :root {
+    @each $name, $value in $theme {
+      --#{$name}: #{$value};
+    }
+  }
+}
