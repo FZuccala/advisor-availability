@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.scss";
-import type { Advisor } from "./types";
-import { useAdvisors } from "./hooks/useAdvisors";
+import type { Advisor, Channel } from "./types";
+import { REFRESH_MS, useAdvisors } from "./hooks/useAdvisors";
 import { useTheme } from "./hooks/useTheme";
 import { AdvisorCard } from "./components/AdvisorCard";
 import { AdvisorCardSkeleton } from "./components/AdvisorCardSkeleton";
@@ -18,7 +18,7 @@ export default function App() {
     return () => clearTimeout(id);
   }, [toast]);
 
-  const handleAct = (advisor: Advisor, channel: "call" | "chat") => {
+  const handleAct = (advisor: Advisor, channel: Channel) => {
     const verb = channel === "call" ? "Calling" : "Starting chat with";
     setToast(`${verb} ${advisor.name}…`);
   };
@@ -32,7 +32,7 @@ export default function App() {
         {status === "ready" && lastUpdated && (
           <p className="page__live">
             <span className="page__live-dot" />
-            Live · availability refreshes every 30s
+            Live · availability refreshes every {REFRESH_MS / 1000}s
           </p>
         )}
       </header>

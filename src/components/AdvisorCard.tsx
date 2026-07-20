@@ -1,9 +1,9 @@
-import type { Advisor } from "../types";
+import type { Advisor, Channel } from "../types";
 import { AvailabilityButton } from "./AvailabilityButton";
 
 interface Props {
   advisor: Advisor;
-  onAct: (advisor: Advisor, channel: "call" | "chat") => void;
+  onAct: (advisor: Advisor, channel: Channel) => void;
 }
 
 export function AdvisorCard({ advisor, onAct }: Props) {

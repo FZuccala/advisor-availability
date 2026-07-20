@@ -1,6 +1,4 @@
-import type { ChannelStatus } from "../types";
-
-type Channel = "call" | "chat";
+import type { Channel, ChannelStatus } from "../types";
 
 interface Props {
   channel: Channel;
@@ -38,12 +36,10 @@ export function AvailabilityButton({
   return (
     <button
       type="button"
-      className={`avail-btn avail-btn--${channel} ${
-        available ? "is-available" : "is-unavailable"
-      }`}
+      className={`avail-btn ${available ? "is-available" : "is-unavailable"}`}
       disabled={!available}
       aria-label={`${label} with ${advisorName}`}
-      onClick={available ? onAct : undefined}
+      onClick={onAct}
     >
       {channel === "call" ? <PhoneIcon /> : <ChatIcon />}
       <span>{label}</span>

@@ -1,3 +1,6 @@
+/** A way to reach an advisor. */
+export type Channel = "call" | "chat";
+
 /** Whether a given channel (call or chat) can be started right now. */
 export type ChannelStatus = "available" | "unavailable";
 
