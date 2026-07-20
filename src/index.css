@@ -1,0 +1,55 @@
+:root {
+  /* Palette — faithful to the challenge mock: teal on white */
+  --teal-500: #17b3b0;
+  --teal-600: #0f9d9a;
+  --teal-700: #0b8582;
+  --teal-name: #2ba7a3;
+  --teal-tint: #e9f7f6;
+
+  --ink: #2b3440;
+  --muted: #8a97a1;
+  --price: #3a444e;
+
+  --disabled-bg: #d9dee2;
+  --disabled-text: #9aa6ae;
+
+  --bg: #ffffff;
+  --line: #eef1f3;
+  --online: #2ecc71;
+
+  --radius: 8px;
+  --shadow-btn: 0 1px 2px rgba(15, 157, 154, 0.25);
+
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
