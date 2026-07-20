@@ -1,11 +1,10 @@
-@use "sass:map";
-
 // ---------------------------------------------------------------------------
-// Theme — single source of truth. Faithful to the challenge mock: teal on white.
-// Every color token below is emitted as a CSS custom property by `theme-vars`,
-// so styles reference them at runtime via var(--token).
+// Theme — single source of truth. Two token maps (light + dark) share the same
+// keys; `theme-vars` emits them as CSS custom properties so every style reads
+// colors via var(--token). Dark applies on system preference and can be forced
+// either way with data-theme on <html>.
 // ---------------------------------------------------------------------------
-$theme: (
+$light: (
   "teal-500": #17b3b0,
   "teal-600": #0f9d9a,
   "teal-700": #0b8582,
@@ -19,6 +18,30 @@ $theme: (
   "bg": #ffffff,
   "line": #eef1f3,
   "online": #2ecc71,
+  "skeleton": #eef1f3,
+  "skeleton-shine": #f6f8f9,
+  "toast-bg": #2b3440,
+  "toast-fg": #ffffff,
+);
+
+$dark: (
+  "teal-500": #1ec5c1,
+  "teal-600": #3ad2ce,
+  "teal-700": #59ddd9,
+  "teal-name": #45cec9,
+  "teal-tint": #123230,
+  "ink": #e6ebef,
+  "muted": #8d99a3,
+  "price": #c8d0d6,
+  "disabled-bg": #2a323a,
+  "disabled-text": #667079,
+  "bg": #14181c,
+  "line": #242b31,
+  "online": #2ecc71,
+  "skeleton": #222a30,
+  "skeleton-shine": #2c353c,
+  "toast-bg": #e6ebef,
+  "toast-fg": #14181c,
 );
 
 // Non-color tokens, used directly as Sass variables at build time.
@@ -28,16 +51,32 @@ $page-max: 900px;
 $avatar: 92px;
 $avatar-sm: 68px;
 
-// Accessor for the theme map: color("teal-500").
-@function color($name) {
-  @return map.get($theme, $name);
+// Write one map's tokens as CSS custom properties.
+@mixin emit($map) {
+  @each $name, $value in $map {
+    --#{$name}: #{$value};
+  }
 }
 
-// Emit every theme token as a CSS custom property on :root.
+// Light is the default. Dark follows the OS setting, and data-theme on <html>
+// overrides both (the attribute selector outranks a bare :root, so a manual
+// choice always wins).
 @mixin theme-vars {
   :root {
-    @each $name, $value in $theme {
-      --#{$name}: #{$value};
+    @include emit($light);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      @include emit($dark);
     }
+  }
+
+  :root[data-theme="light"] {
+    @include emit($light);
+  }
+
+  :root[data-theme="dark"] {
+    @include emit($dark);
   }
 }

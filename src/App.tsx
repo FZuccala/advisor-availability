@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import "./App.scss";
 import type { Advisor } from "./types";
 import { useAdvisors } from "./hooks/useAdvisors";
+import { useTheme } from "./hooks/useTheme";
 import { AdvisorCard } from "./components/AdvisorCard";
 import { AdvisorCardSkeleton } from "./components/AdvisorCardSkeleton";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 export default function App() {
   const { advisors, status, lastUpdated, reload } = useAdvisors();
+  const { theme, toggle } = useTheme();
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -22,6 +25,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <ThemeToggle theme={theme} onToggle={toggle} />
       <header className="page__head">
         <h1>Advisor Availability</h1>
         <p className="page__sub">Connect with an advisor by call or chat.</p>

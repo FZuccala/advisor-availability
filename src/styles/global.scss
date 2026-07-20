@@ -10,6 +10,22 @@
   text-rendering: optimizeLegibility;
 }
 
+// Keep native UI (scrollbars, form controls) in sync with the active theme.
+:root {
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
 }
